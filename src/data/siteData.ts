@@ -502,6 +502,7 @@ export function getDemoProjectBySlug(slug: string) {
       label: fromPortfolio.label,
       summary: fromPortfolio.summary,
       kind: fromPortfolio.kind,
+      image: fromPortfolio.image as string | undefined,
       techStack: fromPortfolio.techStack,
       features: fromPortfolio.features,
     };
@@ -512,9 +513,10 @@ export function getDemoProjectBySlug(slug: string) {
       slug: fromFeatured.slug,
       title: fromFeatured.title,
       category: fromFeatured.category,
-      label: "Demo Project",
+      label: "Featured Solution",
       summary: fromFeatured.description,
       kind: fromFeatured.kind,
+      image: undefined as string | undefined,
       techStack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
       features: fromFeatured.highlights,
     };
