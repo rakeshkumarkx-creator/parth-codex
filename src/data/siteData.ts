@@ -3,7 +3,8 @@ export const assetPath = (path: string) => `${BASE_PATH}${path}`;
 
 export const CONTACT = {
   company: "PARTH CODEX",
-  tagline: "Software Solutions",
+  category: "AI & Software Agency",
+  tagline: "BUILD. AUTOMATE. SCALE YOUR BUSINESS WITH TECHNOLOGY.",
   phoneDisplay: "91137 98955",
   phoneHref: "tel:+919113798955",
   whatsappHref:
@@ -12,6 +13,7 @@ export const CONTACT = {
 
 export interface ServiceCategory {
   id: string;
+  code: string;
   title: string;
   subtitle: string;
   href: string;
@@ -22,8 +24,10 @@ export interface ServiceCategory {
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "mlm",
-    title: "MLM & Direct Selling Software",
-    subtitle: "Enterprise network marketing engines with automated payouts & genealogy.",
+    code: "CATEGORY A",
+    title: "MLM Software Development",
+    subtitle:
+      "Custom direct selling engines, genealogy trees, E-Wallets, and automated payout systems.",
     href: "/mlm-software",
     accent: "from-blue-600 to-cyan-500",
     items: [
@@ -37,113 +41,160 @@ export const serviceCategories: ServiceCategory[] = [
       "Product-Based MLM Software",
       "E-Wallet & Commission Management",
       "Repurchase & E-Commerce Integration",
+      "Admin Dashboard",
+      "Member Dashboard",
+      "Genealogy System",
+      "Automated Payout Management",
+      "MLM Mobile Applications",
+      "Custom Direct Selling Software",
     ],
   },
   {
-    id: "web",
-    title: "Web & Software Development",
-    subtitle: "High-performance websites, SaaS portals, CRM, ERP & admin systems.",
-    href: "/web-development",
-    accent: "from-cyan-500 to-blue-600",
+    id: "ai",
+    code: "CATEGORY B",
+    title: "AI Solutions & Automation",
+    subtitle:
+      "Intelligent chatbots, voice assistants, autonomous AI agents, and business workflow automation.",
+    href: "/ai-digital-agency",
+    accent: "from-indigo-600 to-blue-500",
     items: [
-      "Business Website",
-      "Corporate Website",
-      "E-Commerce Website",
-      "Custom Web Applications",
-      "CRM & ERP Software",
-      "School & Management Software",
-      "Custom Software Development",
-      "Admin Dashboard",
+      "AI Chatbots",
+      "AI Voice Assistants",
+      "AI Agents",
+      "Autonomous AI Agents",
+      "Business Automation",
+      "Workflow Automation",
+      "AI Content Generation",
+      "AI Integration",
+      "Custom AI Tools",
+      "AI-Powered Business Solutions",
     ],
   },
   {
     id: "crypto",
+    code: "CATEGORY C",
     title: "Crypto & Web3 Development",
-    subtitle: "Secure blockchain platforms, wallets, tokenomics & exchange dashboards.",
+    subtitle:
+      "Secure blockchain applications, wallets, token dashboards, staking, and exchange UIs.",
     href: "/crypto-web3",
-    accent: "from-purple-600 to-blue-600",
+    accent: "from-cyan-500 to-blue-700",
     items: [
-      "Crypto Exchange Platforms",
+      "Cryptocurrency Platforms",
       "Crypto Wallet Solutions",
       "Blockchain Applications",
       "Token Dashboard",
       "Staking Platforms",
       "Web3 Applications",
+      "Crypto Exchange UI",
+      "Investment Dashboard",
+      "Web3 Ecosystem Development",
     ],
   },
   {
-    id: "gaming",
-    title: "Gaming & Entertainment",
-    subtitle: "Multiplayer gaming apps, Ludo platforms & compliant betting software.",
-    href: "/gaming-betting",
-    accent: "from-indigo-600 to-purple-600",
+    id: "web",
+    code: "CATEGORY D",
+    title: "Website & Software Development",
+    subtitle:
+      "Corporate websites, e-commerce platforms, CRM/ERP systems, and custom SaaS applications.",
+    href: "/web-development",
+    accent: "from-sky-500 to-indigo-600",
     items: [
-      "Gaming Applications",
-      "Ludo Gaming Platforms",
-      "Custom Gaming Software",
-      "Betting Platform Development (where legally permitted)",
-    ],
-  },
-  {
-    id: "ai",
-    title: "AI Digital Agency",
-    subtitle: "Autonomous AI chatbots, voice agents & end-to-end workflow automation.",
-    href: "/ai-digital-agency",
-    accent: "from-blue-500 to-purple-600",
-    items: [
-      "AI Chatbots",
-      "AI Voice Assistants",
-      "AI Agents",
-      "Business Automation",
-      "AI Integration",
-      "AI Content Solutions",
-      "Workflow Automation",
+      "Business Websites",
+      "MLM Websites",
+      "E-Commerce Websites",
+      "Landing Pages",
+      "Custom Web Applications",
+      "CRM Software",
+      "ERP Software",
+      "School Management Software",
+      "Admin Dashboards",
+      "Custom Software Development",
     ],
   },
   {
     id: "mobile",
+    code: "CATEGORY E",
     title: "Mobile App Development",
-    subtitle: "Native and cross-platform Android & iOS apps built for speed.",
+    subtitle:
+      "Native and cross-platform Android & iOS apps built for business and field operations.",
     href: "/mobile-app-development",
-    accent: "from-cyan-500 to-indigo-600",
+    accent: "from-teal-500 to-blue-600",
     items: [
       "Android Applications",
       "iOS Applications",
       "Business Mobile Apps",
-      "Custom Applications",
+      "MLM Applications",
+      "E-Commerce Applications",
+      "Custom Cross-Platform Applications",
+    ],
+  },
+  {
+    id: "gaming",
+    code: "CATEGORY F",
+    title: "Gaming & Entertainment",
+    subtitle:
+      "Multiplayer Ludo, skill gaming, tournament lobbies, and custom gaming platforms.",
+    href: "/gaming-betting",
+    accent: "from-blue-600 to-indigo-600",
+    items: [
+      "Gaming Applications",
+      "Ludo Gaming Platforms",
+      "Skill Gaming Platforms",
+      "Tournament Platforms",
+      "Gaming Web Applications",
+      "Custom Gaming Software",
     ],
   },
   {
     id: "creative",
+    code: "CATEGORY G",
     title: "Creative & Digital Marketing",
-    subtitle: "Branding, posters, video editing, pitch decks, Meta Ads & WhatsApp growth.",
+    subtitle:
+      "Brand identity, pitch decks, video editing, social creatives, Meta Ads, and SEO growth.",
     href: "/services#creative",
-    accent: "from-purple-500 to-cyan-500",
+    accent: "from-amber-500 to-orange-500",
     items: [
       "Logo Design",
+      "Brand Identity",
       "Graphic Design",
-      "Branding",
-      "Banner & Poster Design",
-      "PPT & PDF Design",
+      "Banner Design",
+      "Poster Design",
+      "Brochure Design",
+      "PPT Design",
+      "PDF Design",
+      "Company Profile",
+      "Product Catalog",
       "Video Editing",
+      "Reels & Shorts",
+      "Promotional Videos",
+      "Motion Graphics",
       "Social Media Creatives",
       "Facebook Ads",
+      "Instagram Ads",
       "Digital Marketing",
-      "WhatsApp Business Messaging Solutions",
+      "SEO",
+      "Lead Generation",
     ],
   },
   {
     id: "programming",
+    code: "CATEGORY H",
     title: "Programming & Technical Services",
-    subtitle: "Core backend engineering, APIs, databases & custom technical builds.",
+    subtitle:
+      "Java & Python backend engineering, APIs, databases, cloud hosting, and payment/WhatsApp APIs.",
     href: "/services#programming",
-    accent: "from-blue-600 to-indigo-600",
+    accent: "from-emerald-500 to-cyan-600",
     items: [
       "Java Development",
       "Python Development",
       "API Integration",
       "Database Solutions",
       "Custom Technical Projects",
+      "Domain Registration",
+      "Hosting",
+      "Server Setup",
+      "Payment Gateway Integration",
+      "WhatsApp Business Integration",
     ],
   },
 ];
@@ -161,365 +212,196 @@ export type MockupKind =
   | "website"
   | "mobile-app";
 
-export interface FeaturedSolution {
-  slug: string;
-  title: string;
-  category: string;
+export interface MlmPlanCard {
+  id: string;
+  name: string;
+  diagramType:
+    | "binary"
+    | "unilevel"
+    | "matrix"
+    | "roi"
+    | "product"
+    | "board"
+    | "generation"
+    | "hybrid"
+    | "crypto";
   description: string;
-  kind: MockupKind;
-  highlights: string[];
+  dashboardPreview: string;
+  href: string;
 }
 
-export const featuredSolutions: FeaturedSolution[] = [
+export const mlmCompensationPlans: MlmPlanCard[] = [
   {
-    slug: "mlm-software-dashboard",
-    title: "MLM Software Dashboard",
-    category: "MLM",
+    id: "binary",
+    name: "Binary Plan",
+    diagramType: "binary",
     description:
-      "Complete member & admin control center with live payouts, E-Wallet ledger, KYC, and network analytics.",
-    kind: "mlm-dashboard",
-    highlights: ["Real-Time Genealogy", "Automated Payouts", "GST & TDS Ready"],
+      "Two-leg (Left & Right) structure with configurable pair matching, carry-forward, and daily/weekly capping.",
+    dashboardPreview: "Left/Right Leg BV + Pair Matching Ledger",
+    href: "/mlm-software",
   },
   {
-    slug: "binary-unilevel-management",
-    title: "Binary & Unilevel Management System",
-    category: "MLM",
+    id: "unilevel",
+    name: "Unilevel Plan",
+    diagramType: "unilevel",
     description:
-      "Precision left/right leg matching, capping rules, and multi-level commission distribution.",
-    kind: "binary-unilevel",
-    highlights: ["PV/BV Tracking", "Pair Matching Engine", "Instant E-Pin"],
+      "Unlimited direct frontline width with configurable multi-level percentage payouts and rank qualifiers.",
+    dashboardPreview: "Level-Wise Commission Tree + Rank Tracker",
+    href: "/mlm-software",
   },
   {
-    slug: "matrix-mlm-platform",
-    title: "Matrix MLM Platform",
-    category: "MLM",
+    id: "matrix",
+    name: "Matrix Plan",
+    diagramType: "matrix",
     description:
-      "Configurable 2x2, 3x3, and forced matrix spillover logic with auto-cycle and board upgrades.",
-    kind: "matrix-mlm",
-    highlights: ["Auto Spillover", "Board Cycling", "Level Bonus Matrix"],
+      "Fixed width & depth (e.g., 2x2, 3x3, 5x7) with automated forced-matrix spillover and level completion bonuses.",
+    dashboardPreview: "Spillover Placement Grid + Level Bonus View",
+    href: "/mlm-software",
   },
   {
-    slug: "product-based-mlm-ecommerce",
-    title: "Product-Based MLM E-Commerce System",
-    category: "E-Commerce",
+    id: "roi",
+    name: "ROI Plan",
+    diagramType: "roi",
     description:
-      "Integrated online store with repurchase BV/PV calculation, franchise stock, and order dispatch.",
-    kind: "product-mlm",
-    highlights: ["Repurchase Store", "Franchise Inventory", "Cart + Wallet Pay"],
+      "Automated daily, weekly, or monthly yield scheduling with maturity rules, compounding, and payout queues.",
+    dashboardPreview: "Yield Schedule + Withdrawal Approval Queue",
+    href: "/mlm-software",
   },
   {
-    slug: "roi-management-dashboard",
-    title: "ROI Management Dashboard",
-    category: "MLM",
+    id: "product",
+    name: "Product-Based Plan",
+    diagramType: "product",
     description:
-      "Automated daily/weekly yield scheduling, maturity tracking, and withdrawal approval workflows.",
-    kind: "roi-dashboard",
-    highlights: ["Auto ROI Cron", "Compounding Rules", "Withdrawal Queue"],
+      "Integrated e-commerce store with BV/PV points, repurchase bonuses, franchise stock, and GST billing.",
+    dashboardPreview: "Repurchase Store + Franchise Inventory",
+    href: "/mlm-software",
   },
   {
-    slug: "crypto-exchange-dashboard",
-    title: "Crypto Exchange Dashboard",
-    category: "Crypto",
+    id: "board",
+    name: "Board Plan",
+    diagramType: "board",
     description:
-      "High-speed spot orderbook, multi-chain wallet deposits, token staking, and KYC compliance.",
-    kind: "crypto-exchange",
-    highlights: ["Live Orderbook", "Multi-Chain Wallet", "Staking Pools"],
+      "Revolving matrix boards where qualified members cycle out to earn board bonuses and re-enter higher tiers.",
+    dashboardPreview: "Board Cycling Tracker + Re-Entry Engine",
+    href: "/mlm-software",
   },
   {
-    slug: "betting-gaming-platform",
-    title: "Betting & Gaming Platform",
-    category: "Gaming",
+    id: "generation",
+    name: "Generation Plan",
+    diagramType: "generation",
     description:
-      "Real-time multiplayer Ludo & compliant gaming lobby with instant wallet settlement.",
-    kind: "gaming-betting",
-    highlights: ["Multiplayer Rooms", "Anti-Cheat Engine", "Instant Wallet"],
+      "Deep-rank leadership overrides and generation gap commissions designed for product-driven direct selling.",
+    dashboardPreview: "Generation Override + Leadership Pool",
+    href: "/mlm-software",
   },
   {
-    slug: "ai-automation-dashboard",
-    title: "AI Automation Dashboard",
-    category: "AI Solutions",
+    id: "hybrid",
+    name: "Hybrid Plan",
+    diagramType: "hybrid",
     description:
-      "Autonomous AI chatbots, voice agents, and CRM workflow pipelines running 24/7.",
-    kind: "ai-automation",
-    highlights: ["AI Voice & Chat", "CRM Webhooks", "Lead Qualification"],
-  },
-];
-
-export interface PortfolioItem {
-  slug: string;
-  title: string;
-  category:
-    | "MLM"
-    | "Crypto"
-    | "Gaming"
-    | "Betting"
-    | "E-Commerce"
-    | "Websites"
-    | "Mobile Apps"
-    | "AI Solutions";
-  label: string;
-  summary: string;
-  kind: MockupKind;
-  image?: string;
-  techStack: string[];
-  features: string[];
-}
-
-export const portfolioCategories = [
-  "All Projects",
-  "MLM",
-  "Crypto",
-  "Gaming",
-  "Betting",
-  "E-Commerce",
-  "Websites",
-  "Mobile Apps",
-  "AI Solutions",
-] as const;
-
-export const portfolioItems: PortfolioItem[] = [
-  {
-    slug: "mlm-software-dashboard",
-    title: "Enterprise Binary & Matrix MLM Suite",
-    category: "MLM",
-    label: "Featured Build",
-    summary:
-      "Full-stack MLM portal featuring interactive genealogy tree, E-Wallet, E-Pin generator, and automated payout ledger.",
-    kind: "mlm-dashboard",
-    image: "/images/portfolio/mlm-dashboard.jpg",
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Node.js"],
-    features: [
-      "Binary, Unilevel & Matrix plan engines",
-      "Automated daily/weekly payout calculation",
-      "Admin KYC & TDS compliance module",
-    ],
+      "Combine Binary, Unilevel, Repurchase, and Pool bonuses into one unified custom compensation engine.",
+    dashboardPreview: "Multi-Plan Rule Builder + Unified Wallet",
+    href: "/mlm-software",
   },
   {
-    slug: "crypto-exchange-dashboard",
-    title: "NexaChain Crypto Exchange & Staking",
-    category: "Crypto",
-    label: "Web3 Platform",
-    summary:
-      "Web3 trading terminal with real-time orderbook, multi-chain wallet integration, and token staking dashboard.",
-    kind: "crypto-exchange",
-    image: "/images/portfolio/crypto-exchange.jpg",
-    techStack: ["React", "Solidity", "Web3.js", "Tailwind CSS"],
-    features: [
-      "Spot trading UI with live depth chart",
-      "Non-custodial wallet connect & token swap",
-      "APY staking pools & reward tracker",
-    ],
-  },
-  {
-    slug: "betting-gaming-platform",
-    title: "Royal Ludo & Multiplayer Arena",
-    category: "Gaming",
-    label: "Gaming Suite",
-    summary:
-      "Real-time multiplayer gaming lobby with room matchmaking, tournament leaderboards, and wallet integration.",
-    kind: "gaming-betting",
-    image: "/images/portfolio/gaming-ludo.jpg",
-    techStack: ["Next.js", "WebSockets", "Redis", "Node.js"],
-    features: [
-      "2-player & 4-player live match rooms",
-      "Automated tournament bracket payouts",
-      "Mobile-first responsive game lobby",
-    ],
-  },
-  {
-    slug: "compliant-sports-betting-console",
-    title: "Live Odds & Compliant Betting Console",
-    category: "Betting",
-    label: "Sports Engine",
-    summary:
-      "Configurable sports & fantasy odds engine built strictly for jurisdictions where legally permitted.",
-    kind: "gaming-betting",
-    image: "/images/portfolio/betting-console.jpg",
-    techStack: ["TypeScript", "WebSockets", "PostgreSQL", "Python"],
-    features: [
-      "Real-time odds feed & bet slip",
-      "Geo-compliance & KYC age verification",
-      "Instant wallet settlement & risk limits",
-    ],
-  },
-  {
-    slug: "product-based-mlm-ecommerce",
-    title: "OmniCart Product MLM & Repurchase Store",
-    category: "E-Commerce",
-    label: "Commerce Suite",
-    summary:
-      "Modern e-commerce storefront integrated with BV/PV commission tracking and franchise stock management.",
-    kind: "product-mlm",
-    image: "/images/portfolio/ecommerce-mlm.jpg",
-    techStack: ["Next.js", "Tailwind CSS", "Stripe / Razorpay", "Prisma"],
-    features: [
-      "Product catalog with BV/PV points",
-      "One-click repurchase & wallet checkout",
-      "Franchise & distributor order tracking",
-    ],
-  },
-  {
-    slug: "corporate-saas-website-platform",
-    title: "FinEdge Corporate & SaaS Web Platform",
-    category: "Websites",
-    label: "Web Architecture",
-    summary:
-      "High-converting corporate & SaaS website with pitch-deck layout, SEO optimization, and lead capture.",
-    kind: "website",
-    image: "/images/portfolio/corporate-website.jpg",
-    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
-    features: [
-      "High-contrast neon executive UI",
-      "Sub-second page load & SEO schema",
-      "Integrated booking & CRM webhook",
-    ],
-  },
-  {
-    slug: "distributor-mobile-app-suite",
-    title: "PulseNet Android & iOS Distributor App",
-    category: "Mobile Apps",
-    label: "Mobile Suite",
-    summary:
-      "Cross-platform mobile application for field distributors to track commissions, team growth, and orders.",
-    kind: "mobile-app",
-    image: "/images/portfolio/mobile-app.jpg",
-    techStack: ["React Native", "TypeScript", "REST API"],
-    features: [
-      "Push notifications for payouts & leads",
-      "Mobile genealogy tree & E-Wallet",
-      "Biometric login & fast checkout",
-    ],
-  },
-  {
-    slug: "ai-automation-dashboard",
-    title: "AutoFlow AI Agent & Voice Operations Hub",
-    category: "AI Solutions",
-    label: "AI Platform",
-    summary:
-      "Unified AI agency control panel managing WhatsApp chatbots, AI voice assistants, and automated CRM workflows.",
-    kind: "ai-automation",
-    image: "/images/portfolio/ai-automation.jpg",
-    techStack: ["Next.js", "Python", "LLM APIs", "Webhooks"],
-    features: [
-      "24/7 AI Lead Qualification Chatbot",
-      "AI Voice Assistant call routing",
-      "Automated Meta Ads & WhatsApp sync",
-    ],
+    id: "crypto",
+    name: "Crypto-Based Plan",
+    diagramType: "crypto",
+    description:
+      "Web3-enabled network marketing with multi-chain wallet deposits, token rewards, and staking integrations.",
+    dashboardPreview: "Web3 Wallet Connect + Token Payout Ledger",
+    href: "/crypto-web3",
   },
 ];
 
 export const whyParthCodex = [
   {
+    title: "Proven Experience",
+    desc: "Structured engineering workflows refined across business software, MLM, Web3, and AI deployments.",
+  },
+  {
     title: "Custom-Built Solutions",
-    desc: "Tailored software engineered around your exact business logic—never cookie-cutter templates.",
+    desc: "Tailored platforms engineered around your exact business logic—never generic templates.",
   },
   {
-    title: "Modern Technology",
-    desc: "Built on Next.js, React, Python, Java, and cloud-native stacks for speed and reliability.",
+    title: "120+ Projects Delivered",
+    desc: "Across software systems, websites, branding suites, pitch decks, and digital campaigns.",
   },
   {
-    title: "Responsive Development",
-    desc: "Mobile-first interfaces crafted for flawless experiences on Android, iPhone, and desktop.",
+    title: "Trusted by Global Brands",
+    desc: "Partnering with ambitious businesses across fintech, wellness, direct selling, and technology.",
   },
   {
-    title: "Scalable Architecture",
-    desc: "Designed to handle thousands of concurrent users, transactions, and real-time payouts.",
+    title: "End-to-End Development",
+    desc: "From strategy, UI/UX, and backend engineering to deployment, branding, and marketing.",
   },
   {
-    title: "Secure Development Practices",
-    desc: "Encrypted wallets, role-based admin controls, and hardened API endpoints.",
+    title: "Expert Development Team",
+    desc: "Full-stack TypeScript, Next.js, Python, Java, Web3, and AI automation specialists.",
   },
   {
-    title: "Professional Design",
-    desc: "International SaaS & pitch-deck aesthetics that build instant brand credibility.",
+    title: "Scalable Technology",
+    desc: "Modular architectures designed for high concurrency, security, and fast performance.",
   },
   {
-    title: "Technical Support",
-    desc: "Dedicated post-launch maintenance, server monitoring, and rapid issue resolution.",
-  },
-  {
-    title: "End-to-End Solutions",
-    desc: "From logo, pitch deck, and software development to Meta Ads and AI automation.",
+    title: "Dedicated Support",
+    desc: "Post-launch maintenance, server monitoring, and responsive technical assistance.",
   },
 ];
 
-export const workingProcess = [
+export const developmentProcess = [
   {
     step: "01",
-    title: "Discover Requirements",
-    desc: "We understand your business model, compensation plan, target market, and technical goals.",
+    title: "Consultation & Requirement",
+    desc: "Deep-dive into your business model, compensation rules, and technical goals.",
   },
   {
     step: "02",
     title: "Planning & Strategy",
-    desc: "System architecture, database schema, milestone roadmap, and tech stack finalization.",
+    desc: "Architecture blueprint, database schema, milestone plan, and stack selection.",
   },
   {
     step: "03",
     title: "UI/UX Design",
-    desc: "High-contrast SaaS & mobile-first interface prototypes tailored to your brand identity.",
+    desc: "Corporate SaaS and mobile-first interface prototypes aligned with your brand.",
   },
   {
     step: "04",
-    title: "Development",
-    desc: "Clean, modular frontend, backend APIs, wallet/payout engines, and AI integrations.",
+    title: "Development & Integration",
+    desc: "Clean frontend, secure APIs, wallets, payment gateways, and AI workflows.",
   },
   {
     step: "05",
     title: "Testing & Quality Check",
-    desc: "Rigorous security audits, load testing, payout accuracy checks, and mobile QA.",
+    desc: "Security checks, payout accuracy verification, and responsive QA across devices.",
   },
   {
     step: "06",
-    title: "Launch & Support",
-    desc: "Production deployment, team training, marketing launch, and ongoing technical support.",
+    title: "Deployment",
+    desc: "Production launch on cloud, VPS, or edge hosting with SSL and performance tuning.",
+  },
+  {
+    step: "07",
+    title: "Maintenance & Support",
+    desc: "Ongoing monitoring, feature updates, and dedicated technical support.",
   },
 ];
 
 export const allServiceOptions: string[] = [
-  "MLM & Direct Selling Software",
-  "Binary / Unilevel / Matrix MLM",
-  "Product-Based MLM & E-Commerce",
-  "ROI / Investment Plan Software",
-  "AI Digital Agency (Chatbots & Voice Agents)",
-  "Business & Workflow Automation",
-  "Business / Corporate Website",
-  "Custom Web Application / CRM / ERP",
-  "Crypto Exchange / Web3 / Staking Platform",
-  "Gaming / Ludo / Compliant Betting Platform",
-  "Android / iOS Mobile Application",
-  "Creative, Branding & Digital Marketing",
-  "Java / Python / API / Custom Tech Project",
+  "MLM Software Development",
+  "AI Solutions & Automation",
+  "Crypto & Web3 Development",
+  "Website & Software Development",
+  "Mobile App Development",
+  "Gaming & Entertainment",
+  "Creative & Digital Marketing",
+  "Programming & Technical Services",
 ];
 
-export function getDemoProjectBySlug(slug: string) {
-  const fromPortfolio = portfolioItems.find((p) => p.slug === slug);
-  if (fromPortfolio) {
-    return {
-      slug: fromPortfolio.slug,
-      title: fromPortfolio.title,
-      category: fromPortfolio.category,
-      label: fromPortfolio.label,
-      summary: fromPortfolio.summary,
-      kind: fromPortfolio.kind,
-      image: fromPortfolio.image as string | undefined,
-      techStack: fromPortfolio.techStack,
-      features: fromPortfolio.features,
-    };
-  }
-  const fromFeatured = featuredSolutions.find((f) => f.slug === slug);
-  if (fromFeatured) {
-    return {
-      slug: fromFeatured.slug,
-      title: fromFeatured.title,
-      category: fromFeatured.category,
-      label: "Featured Solution",
-      summary: fromFeatured.description,
-      kind: fromFeatured.kind,
-      image: undefined as string | undefined,
-      techStack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
-      features: fromFeatured.highlights,
-    };
-  }
-  return null;
-}
+export const projectBudgetOptions: string[] = [
+  "Under ₹25,000 / $300",
+  "₹25,000 – ₹75,000 ($300 – $900)",
+  "₹75,000 – ₹2,00,000 ($900 – $2,400)",
+  "₹2,00,000+ ($2,400+ Enterprise)",
+  "Flexible / Need Consultation",
+];

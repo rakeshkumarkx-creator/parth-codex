@@ -2,30 +2,21 @@ import Link from "next/link";
 import {
   assetPath,
   CONTACT,
-  featuredSolutions,
+  developmentProcess,
+  mlmCompensationPlans,
   serviceCategories,
   whyParthCodex,
-  workingProcess,
 } from "@/data/siteData";
+import { trustedBrands } from "@/data/brands";
 import DeviceMockup from "@/components/DeviceMockup";
+import MlmPlanDiagram from "@/components/MlmPlanDiagram";
 import PortfolioSection from "@/components/PortfolioSection";
 import Reveal from "@/components/Reveal";
-
-const categoryIconColors: Record<string, string> = {
-  mlm: "from-blue-600 to-cyan-500",
-  web: "from-sky-500 to-blue-600",
-  crypto: "from-indigo-600 to-purple-600",
-  gaming: "from-pink-600 to-rose-500",
-  ai: "from-violet-600 to-purple-600",
-  mobile: "from-cyan-500 to-teal-500",
-  creative: "from-amber-500 to-orange-500",
-  programming: "from-emerald-500 to-teal-600",
-};
 
 export default function HomePage() {
   return (
     <div className="bg-white text-slate-900">
-      {/* 1. DARK NAVY CORPORATE HERO WITH LARGE CEO PROFILE */}
+      {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#04091A] via-[#091638] to-[#0B1D4A] pt-8 pb-20 text-white sm:pt-14 sm:pb-28">
         <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-55" />
         <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl" />
@@ -36,25 +27,26 @@ export default function HomePage() {
           <div className="min-w-0 lg:col-span-6">
             <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-cyan-300 sm:text-xs">
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-              MLM • Web • AI • Crypto • Gaming
+              PARTH CODEX • AI &amp; SOFTWARE AGENCY
             </div>
 
-            <h1 className="animate-fade-up-delay-1 mt-4 text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="animate-fade-up-delay-1 mt-4 text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.15rem]">
               BUILD. AUTOMATE. SCALE YOUR BUSINESS{" "}
               <span className="text-cyan-400">WITH TECHNOLOGY.</span>
             </h1>
 
             <p className="animate-fade-up-delay-2 mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base lg:text-lg">
               From MLM Software to AI Automation, Web Development, Crypto
-              Platforms and Digital Solutions — We Build Technology for Modern
-              Businesses.
+              Platforms and Complete Digital Solutions — We Build Technology for
+              Modern Businesses.
             </p>
 
+            {/* Highlight Services */}
             <ul className="animate-fade-up-delay-2 mt-5 grid gap-2 text-xs font-semibold text-slate-200 sm:grid-cols-2 sm:text-sm">
               {[
                 "MLM & Direct Selling Software",
-                "Website & Mobile App Development",
                 "AI Automation & Digital Agency",
+                "Website & Mobile App Development",
                 "Crypto, Web3 & Gaming Platforms",
               ].map((pt) => (
                 <li key={pt} className="flex items-center gap-2">
@@ -66,186 +58,183 @@ export default function HomePage() {
               ))}
             </ul>
 
-            {/* CTAs */}
+            {/* Buttons */}
             <div className="animate-fade-up-delay-3 mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/book-a-demo"
-                className="w-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.02] hover:brightness-110 sm:w-auto"
+                className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110 sm:w-auto"
               >
                 Book a Free Demo →
               </Link>
               <Link
                 href="/services"
-                className="w-full rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-center text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
+                className="w-full rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-center text-sm font-bold text-white transition hover:bg-white/20 sm:w-auto"
               >
                 Explore Our Services
               </Link>
               <Link
                 href="/portfolio"
-                className="w-full rounded-full border border-cyan-400/40 bg-[#050C24]/70 px-6 py-3.5 text-center text-sm font-bold text-cyan-300 transition hover:bg-cyan-500/15 sm:w-auto"
+                className="w-full rounded-xl border border-cyan-400/40 bg-[#050C24]/70 px-6 py-3.5 text-center text-sm font-bold text-cyan-300 transition hover:bg-cyan-500/15 sm:w-auto"
               >
                 View Our Portfolio
               </Link>
             </div>
           </div>
 
-          {/* Right Large CEO / Founder Profile Visual */}
+          {/* Right Visual: Founder + Laptop/Code + Dashboard + Mobile */}
           <div className="animate-fade-up-delay-2 relative min-w-0 lg:col-span-6">
-            <div className="relative mx-auto max-w-lg overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-white/10 via-blue-950/40 to-[#04091A]/90 p-5 pb-0 shadow-2xl backdrop-blur-md">
-              <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5 text-xs font-bold text-cyan-300">
-                <span>FOUNDER &amp; CEO • PARTH CODEX</span>
-                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] text-emerald-300">
-                  ● Software Solutions
+            <div className="relative mx-auto max-w-lg rounded-2xl border border-white/15 bg-[#060E2B]/90 p-4 shadow-2xl">
+              {/* Top Code Header */}
+              <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2 text-[11px] font-bold text-cyan-300">
+                <span>PARTH CODEX • ENGINEERING STUDIO</span>
+                <span className="rounded-md bg-blue-600/30 px-2 py-0.5 text-[10px] text-cyan-200">
+                  120+ Projects Delivered
                 </span>
               </div>
-              <img
-                src={assetPath("/images/founder.png")}
-                alt="Founder & CEO of PARTH CODEX Software Solutions"
-                className="animate-float-slow mx-auto h-80 w-auto object-contain object-bottom sm:h-[420px] lg:h-[460px]"
-              />
+
+              {/* Code Snippet */}
+              <pre className="mb-3 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-800 bg-[#04091A] p-3 font-mono text-[10px] leading-relaxed text-slate-300">
+                <code>
+                  <span className="text-cyan-400">const</span> platform ={" "}
+                  <span className="text-blue-400">buildEnterprise</span>({"{"}{" "}
+                  mlm: <span className="text-emerald-400">true</span>, aiAgents:{" "}
+                  <span className="text-emerald-400">true</span>, web3:{" "}
+                  <span className="text-emerald-400">true</span> {"}"});
+                </code>
+              </pre>
+
+              {/* Founder Image */}
+              <div className="relative overflow-hidden rounded-xl bg-gradient-to-b from-blue-950/50 to-[#04091A] pt-3">
+                <img
+                  src={assetPath("/assets/founder/founder.png")}
+                  alt="Founder at PARTH CODEX AI & Software Agency working on laptop"
+                  className="mx-auto h-72 w-auto object-contain object-bottom sm:h-88"
+                />
+                <div className="absolute right-3 bottom-3 hidden w-44 rounded-xl border border-cyan-500/30 bg-[#04091A]/90 p-2 shadow-xl sm:block">
+                  <DeviceMockup kind="mlm-dashboard" title="Live UI" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FLOATING CORPORATE PILLARS BAR */}
+      {/* FLOATING QUICK SERVICES STRIP */}
       <Reveal className="relative z-10 mx-auto -mt-10 max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-2 gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xl sm:grid-cols-4 sm:p-6">
-          {[
-            { label: "Architecture", value: "Custom-Built", color: "text-blue-600" },
-            { label: "Design System", value: "Mobile-First", color: "text-cyan-600" },
-            { label: "Automation", value: "24/7 AI Ready", color: "text-purple-600" },
-            { label: "Support", value: "End-to-End", color: "text-emerald-600" },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl bg-slate-50 px-3 py-3 text-center transition hover:bg-blue-50/70"
+        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:grid-cols-4 lg:grid-cols-8">
+          {serviceCategories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={cat.href}
+              className="flex flex-col items-center justify-center rounded-xl bg-slate-50 p-3 text-center transition hover:bg-blue-50 hover:text-blue-700"
             >
-              <p className={`text-sm font-extrabold sm:text-lg ${item.color}`}>
-                {item.value}
-              </p>
-              <p className="mt-0.5 text-[11px] font-semibold text-slate-500 sm:text-xs">
-                {item.label}
-              </p>
-            </div>
+              <span
+                className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${cat.accent} text-[10px] font-extrabold text-white`}
+              >
+                {cat.code.replace("CATEGORY ", "")}
+              </span>
+              <span className="mt-2 text-[11px] font-bold leading-tight text-slate-800">
+                {cat.title.split(" ")[0]} {cat.title.split(" ")[1]}
+              </span>
+            </Link>
           ))}
         </div>
       </Reveal>
 
-      {/* 2. OUR CORE SOLUTIONS */}
+      {/* 2. TRUSTED BY BUSINESSES WORLDWIDE (15 Brands) */}
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Our Core <span className="text-blue-600">Solutions</span>
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              End-to-end digital and software solutions engineered for scale.
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+              Global Partnerships
             </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Trusted by{" "}
+              <span className="text-blue-600">Businesses Worldwide</span>
+            </h2>
           </Reveal>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Reveal delayMs={80}>
-              <Link
-                href="/mlm-software"
-                className="group flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 p-7 text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            {trustedBrands.map((brand) => (
+              <div
+                key={brand.id}
+                className="flex min-h-[74px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-3 text-center transition hover:border-blue-300 hover:bg-white hover:shadow-sm"
               >
-                <div>
-                  <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-                    Flagship Software
-                  </span>
-                  <h3 className="mt-4 text-2xl font-extrabold">
-                    MLM Software Development
-                  </h3>
-                  <p className="mt-2 text-sm text-blue-100">
-                    Complete Binary, Unilevel, Matrix, Board, Generation,
-                    Hybrid, ROI &amp; Product-Based Direct Selling platforms.
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition group-hover:translate-x-1">
-                  Explore MLM Solutions →
-                </span>
-              </Link>
-            </Reveal>
-
-            <Reveal delayMs={160}>
-              <Link
-                href="/ai-digital-agency"
-                className="group flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-700 p-7 text-white shadow-lg shadow-purple-600/20 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-              >
-                <div>
-                  <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-                    AI &amp; Automation
-                  </span>
-                  <h3 className="mt-4 text-2xl font-extrabold">
-                    AI Digital Agency
-                  </h3>
-                  <p className="mt-2 text-sm text-purple-100">
-                    24/7 AI Chatbots, AI Voice Assistants, Autonomous AI Agents,
-                    Business Automation &amp; Performance Marketing.
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition group-hover:translate-x-1">
-                  Explore AI Agency →
-                </span>
-              </Link>
-            </Reveal>
+                {brand.logo ? (
+                  <img
+                    src={assetPath(brand.logo)}
+                    alt={brand.name}
+                    loading="lazy"
+                    className="h-9 w-auto object-contain"
+                  />
+                ) : (
+                  <>
+                    <span className="text-xs font-extrabold tracking-wide text-slate-900 sm:text-sm">
+                      {brand.name}
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-medium text-slate-500">
+                      {brand.sector}
+                    </span>
+                  </>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. COMPLETE SERVICES */}
+      {/* 3. COMPLETE SERVICES DIRECTORY (CATEGORIES A–H) */}
       <section
         id="services"
         className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Our <span className="text-blue-600">Services</span>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+              Complete Services Directory
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              End-to-End <span className="text-blue-600">Agency Services</span>
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Everything you need to build, automate, and grow your business
-              online.
+              Eight specialized engineering and creative divisions under one
+              roof.
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {serviceCategories.map((cat, idx) => (
-              <Reveal key={cat.id} delayMs={(idx % 4) * 70}>
-                <div className="h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg sm:p-6">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {serviceCategories.map((cat) => (
+              <div
+                key={cat.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+              >
+                <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-start gap-3">
                       <span
-                        className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${
-                          categoryIconColors[cat.id] ||
-                          "from-blue-600 to-cyan-500"
-                        } text-xs font-extrabold text-white shadow-md`}
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${cat.accent} text-xs font-extrabold text-white`}
                       >
-                        PC
+                        {cat.code.replace("CATEGORY ", "")}
                       </span>
                       <div>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+                          {cat.code}
+                        </p>
                         <h3 className="text-lg font-extrabold text-slate-900">
                           {cat.title}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                        <p className="mt-1 text-xs text-slate-600">
                           {cat.subtitle}
                         </p>
                       </div>
                     </div>
-                    <Link
-                      href={cat.href}
-                      className="shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
-                    >
-                      View →
-                    </Link>
                   </div>
 
-                  <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
                     {cat.items.map((item) => (
                       <div
                         key={item}
-                        className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50/50"
+                        className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
                         <span>{item}</span>
@@ -253,105 +242,80 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
 
-          <Reveal className="mt-10 text-center">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:scale-[1.02] hover:bg-blue-700"
-            >
-              View All Services Directory →
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4. FEATURED SOLUTIONS */}
-      <section id="featured-solutions" className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Featured <span className="text-blue-600">Platforms</span>
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Interactive laptop &amp; mobile previews of our enterprise software
-              dashboards.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {featuredSolutions.map((sol, idx) => (
-              <Reveal key={sol.slug} delayMs={(idx % 4) * 60}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-slate-50/70 p-4 transition duration-300 hover:-translate-y-1.5 hover:border-blue-400 hover:bg-white hover:shadow-xl">
-                  <div>
-                    <div className="rounded-2xl bg-[#060E2B] p-3">
-                      <DeviceMockup kind={sol.kind} title={sol.title} />
-                    </div>
-                    <span className="mt-4 inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
-                      {sol.category}
-                    </span>
-                    <h3 className="mt-2 text-base font-extrabold text-slate-900">
-                      {sol.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                      {sol.description}
-                    </p>
-                  </div>
-
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                   <Link
-                    href={`/portfolio/${sol.slug}`}
-                    className="mt-5 block rounded-xl bg-slate-900 py-2.5 text-center text-xs font-bold text-white transition hover:bg-blue-600"
+                    href={cat.href}
+                    className="text-xs font-bold text-blue-700 hover:underline"
                   >
-                    View Demo →
+                    View Details →
+                  </Link>
+                  <Link
+                    href="/book-a-demo"
+                    className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-600"
+                  >
+                    Enquire Now
                   </Link>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. EDITORIAL PORTFOLIO */}
-      <PortfolioSection />
-
-      {/* 6. OUR WORKING PROCESS */}
-      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
+      {/* 4. MLM BUSINESS SOLUTIONS (9 COMPENSATION PLANS) */}
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Our Working <span className="text-blue-600">Process</span>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+              MLM Business Solutions
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              ALL MLM COMPENSATION PLANS –{" "}
+              <span className="text-blue-600">FULLY CUSTOMIZABLE</span>
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              A simple, transparent, and proven 6-step engineering workflow.
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Configurable payout engines built to match your exact direct
+              selling business rules.
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {workingProcess.map((p, idx) => (
-              <Reveal key={p.step} delayMs={(idx % 3) * 70}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-md">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold text-white shadow-md shadow-blue-600/20">
-                      {p.step}
-                    </span>
-                    <h3 className="text-base font-extrabold text-slate-900">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {p.desc}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {mlmCompensationPlans.map((plan) => (
+              <div
+                key={plan.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-5 transition hover:border-blue-400 hover:bg-white hover:shadow-lg"
+              >
+                <div>
+                  <MlmPlanDiagram type={plan.diagramType} />
+                  <h3 className="mt-4 text-lg font-extrabold text-slate-900">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    {plan.description}
+                  </p>
+                  <p className="mt-3 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-1.5 text-[11px] font-semibold text-blue-800">
+                    Module: {plan.dashboardPreview}
                   </p>
                 </div>
-              </Reveal>
+
+                <Link
+                  href={plan.href}
+                  className="mt-5 block rounded-xl bg-slate-900 py-2.5 text-center text-xs font-bold text-white transition hover:bg-blue-600"
+                >
+                  Explore Solution →
+                </Link>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. WHY CHOOSE PARTH CODEX */}
-      <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+      {/* 5. REAL PROJECT PORTFOLIO */}
+      <PortfolioSection />
+
+      {/* 6. WHY CHOOSE PARTH CODEX */}
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -361,66 +325,92 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {whyParthCodex.map((item, idx) => (
-              <Reveal key={item.title} delayMs={(idx % 4) * 60}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold text-blue-600">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="mt-3.5 text-base font-extrabold text-slate-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {item.desc}
-                  </p>
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-blue-300 hover:bg-white hover:shadow-md"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-xs font-extrabold text-white">
+                  {String(idx + 1).padStart(2, "0")}
                 </div>
-              </Reveal>
+                <h3 className="mt-3.5 text-base font-extrabold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. DARK NAVY CORPORATE CTA BANNER */}
+      {/* 7. 7-STEP DEVELOPMENT PROCESS */}
+      <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Our Development <span className="text-blue-600">Process</span>
+            </h2>
+          </Reveal>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-7">
+            {developmentProcess.map((p) => (
+              <div
+                key={p.step}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold text-white">
+                  {p.step}
+                </span>
+                <h3 className="mt-3 text-sm font-extrabold text-slate-900">
+                  {p.title}
+                </h3>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
+                  {p.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. BOOK A DEMO CTA */}
       <section className="bg-white px-4 py-14 sm:px-6">
-        <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#04091A] via-[#0B1C48] to-[#13296B] px-6 py-12 text-center text-white shadow-2xl sm:px-12">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl bg-gradient-to-br from-[#04091A] via-[#0B1C48] to-[#13296B] px-6 py-12 text-center text-white shadow-2xl sm:px-12">
           <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">
-            PARTH CODEX – SOFTWARE SOLUTIONS
+            PARTH CODEX – AI &amp; SOFTWARE AGENCY
           </p>
           <h2 className="mt-3 text-2xl font-extrabold sm:text-4xl">
-            Have a Project in Mind?
+            READY TO BUILD YOUR NEXT PROJECT?
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">
-            Let&apos;s turn your idea into a powerful, scalable digital solution.
+            Call / WhatsApp: {CONTACT.phoneDisplay} — Let&apos;s architect your
+            software, AI automation, or digital platform.
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a
-              href={CONTACT.phoneHref}
-              className="rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:scale-[1.03] hover:brightness-110"
+            <Link
+              href="/book-a-demo"
+              className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:brightness-110"
             >
-              Call Now: {CONTACT.phoneDisplay}
-            </a>
+              Book a Free Demo
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
+            >
+              Request a Quote
+            </Link>
             <a
               href={CONTACT.whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-emerald-400/50 bg-emerald-500/15 px-7 py-3.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+              className="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-6 py-3.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/25"
             >
-              Chat on WhatsApp
+              Contact Our Team
             </a>
-            <Link
-              href="/book-a-demo"
-              className="rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
-            >
-              Book a Demo
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:border-cyan-400"
-            >
-              Get a Free Quote
-            </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
     </div>
   );
