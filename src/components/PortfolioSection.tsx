@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { assetPath, portfolioCategories, portfolioItems } from "@/data/siteData";
+import {
+  assetPath,
+  portfolioCategories,
+  portfolioItems,
+} from "@/data/siteData";
 import DeviceMockup from "@/components/DeviceMockup";
 
 export default function PortfolioSection({
@@ -21,41 +25,38 @@ export default function PortfolioSection({
   return (
     <section
       id="portfolio"
-      className="relative border-t border-cyan-500/20 bg-neon-mesh py-20 text-slate-100"
+      className="border-t border-slate-200 bg-slate-50 py-16 text-slate-900 sm:py-24"
     >
-      <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-45" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {showHeader && (
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full border border-cyan-400/40 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.2)]">
-              Our Portfolio
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-700">
+              Editorial Case Showcase
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Explore Our Software &amp;{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Platform Showcase
-              </span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              Our <span className="text-blue-600">Recent Work</span>
             </h2>
-            <p className="mt-3 text-sm text-slate-300 sm:text-base">
-              Browse our custom-engineered solutions across MLM, Crypto, Gaming,
-              Betting, E-Commerce, Websites, Mobile Apps, and AI Solutions.
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Large-format previews of our custom-engineered platforms across
+              MLM, Crypto, Gaming, Betting, E-Commerce, Websites, Mobile Apps,
+              and AI Solutions.
             </p>
           </div>
         )}
 
         {/* Category Filters */}
         <div
-          className={`${showHeader ? "mt-8" : ""} flex flex-wrap justify-center gap-2`}
+          className={`${showHeader ? "mt-10" : ""} flex flex-wrap justify-center gap-2`}
         >
           {portfolioCategories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-bold transition sm:px-4 sm:py-2 sm:text-xs ${
+              className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
                 selectedCategory === cat
-                  ? "bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 text-white shadow-[0_0_20px_rgba(34,211,238,0.35)]"
-                  : "border border-cyan-500/25 bg-[#081230]/80 text-slate-300 hover:border-cyan-400/60 hover:text-white"
+                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600"
               }`}
             >
               {cat}
@@ -63,51 +64,52 @@ export default function PortfolioSection({
           ))}
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
-            <div
+        {/* Large Editorial 2-Column Portfolio Grid */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {filtered.map((item, idx) => (
+            <article
               key={item.slug}
-              className="glass-card neon-border-glow group flex flex-col justify-between rounded-3xl border border-cyan-500/20 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60"
+              className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-blue-400 hover:shadow-2xl"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-blue-500/40 bg-blue-500/15 px-3 py-1 text-[11px] font-bold text-cyan-300">
-                    {item.category}
-                  </span>
-                  <span className="rounded-full border border-purple-500/35 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-purple-300">
-                    {item.label}
-                  </span>
-                </div>
-
-                <div className="overflow-hidden rounded-2xl border border-cyan-500/20 bg-[#04091A]">
+                <div className="relative overflow-hidden bg-[#04091A]">
                   {item.image ? (
                     <img
                       src={assetPath(item.image)}
                       alt={item.title}
-                      className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-64 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-72"
                     />
                   ) : (
-                    <div className="p-4">
+                    <div className="p-6">
                       <DeviceMockup kind={item.kind} title={item.title} />
                     </div>
                   )}
+                  <div className="absolute top-4 left-4 flex items-center gap-2">
+                    <span className="rounded-full bg-slate-950/85 px-3 py-1 text-[11px] font-bold text-cyan-300 backdrop-blur-md">
+                      {String(idx + 1).padStart(2, "0")} • {item.category}
+                    </span>
+                    <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-slate-800 backdrop-blur-md">
+                      {item.label}
+                    </span>
+                  </div>
                 </div>
 
-                <h3 className="mt-5 text-lg font-extrabold text-white transition group-hover:text-cyan-300">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300/90">
-                  {item.summary}
-                </p>
+                <div className="p-6 sm:p-7">
+                  <h3 className="text-xl font-extrabold tracking-tight text-slate-900 transition group-hover:text-blue-600 sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {item.summary}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-cyan-500/15 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-6 py-4 sm:px-7">
                 <div className="flex flex-wrap gap-1.5">
-                  {item.techStack.slice(0, 2).map((tech) => (
+                  {item.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[10px] font-semibold text-slate-300"
+                      className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
                     >
                       {tech}
                     </span>
@@ -115,12 +117,12 @@ export default function PortfolioSection({
                 </div>
                 <Link
                   href={`/portfolio/${item.slug}`}
-                  className="rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-cyan-500/20 transition hover:brightness-110"
+                  className="rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600"
                 >
-                  View Details →
+                  Explore Case →
                 </Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
