@@ -167,73 +167,78 @@ export default function HomePage() {
       {/* 3. COMPLETE SERVICES DIRECTORY (CATEGORIES A–H) */}
       <section
         id="services"
-        className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20"
+        className="relative overflow-hidden border-y border-cyan-500/20 bg-gradient-to-b from-[#04091A] via-[#07112E] to-[#050C24] py-16 text-white sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-45" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="inline-block rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-300">
               Complete Services Directory
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              End-to-End <span className="text-blue-600">Agency Services</span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              End-to-End{" "}
+              <span className="text-cyan-400">Agency Services</span>
             </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Eight specialized engineering and creative divisions under one
-              roof.
+            <p className="mt-2.5 text-sm text-slate-300 sm:text-base">
+              Eight specialized engineering, AI automation, Web3, and creative
+              divisions built for scale.
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {serviceCategories.map((cat) => (
               <div
                 key={cat.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-[#0A1536]/90 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-cyan-500/10"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${cat.accent}`} />
+                  <div className="p-6">
+                    <div className="flex items-start gap-3.5">
                       <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${cat.accent} text-xs font-extrabold text-white`}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${cat.accent} text-xs font-extrabold text-white shadow-lg`}
                       >
                         {cat.code.replace("CATEGORY ", "")}
                       </span>
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
-                          {cat.code}
-                        </p>
-                        <h3 className="text-lg font-extrabold text-slate-900">
+                        <span className="inline-block rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                          {cat.code} • {cat.items.length} Services
+                        </span>
+                        <h3 className="mt-1.5 text-lg font-extrabold text-white transition group-hover:text-cyan-300">
                           {cat.title}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-600">
+                        <p className="mt-1 text-xs leading-relaxed text-slate-300">
                           {cat.subtitle}
                         </p>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {cat.items.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
-                      >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {cat.items.map((item) => (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#050C22] px-3 py-1.5 text-xs font-semibold text-slate-200 transition group-hover:border-cyan-500/30"
+                        >
+                          <span className="text-[10px] font-bold text-cyan-400">
+                            ✓
+                          </span>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="flex items-center justify-between border-t border-slate-800/90 bg-[#060E28] px-6 py-3.5">
                   <Link
                     href={cat.href}
-                    className="text-xs font-bold text-blue-700 hover:underline"
+                    className="text-xs font-bold text-cyan-300 hover:underline"
                   >
-                    View Details →
+                    Explore {cat.title} →
                   </Link>
                   <Link
                     href="/book-a-demo"
-                    className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-600"
+                    className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
                   >
                     Enquire Now
                   </Link>
@@ -262,30 +267,37 @@ export default function HomePage() {
           </Reveal>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {mlmCompensationPlans.map((plan) => (
+            {mlmCompensationPlans.map((plan, idx) => (
               <div
                 key={plan.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-5 transition hover:border-blue-400 hover:bg-white hover:shadow-lg"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl"
               >
-                <div>
+                <div className="p-5">
                   <MlmPlanDiagram type={plan.diagramType} />
-                  <h3 className="mt-4 text-lg font-extrabold text-slate-900">
-                    {plan.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-blue-700">
+                      {plan.name}
+                    </h3>
+                    <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">
+                      Plan {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {plan.description}
                   </p>
-                  <p className="mt-3 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-1.5 text-[11px] font-semibold text-blue-800">
-                    Module: {plan.dashboardPreview}
+                  <p className="mt-3 rounded-lg border border-blue-100 bg-blue-50/60 px-3 py-2 text-[11px] font-semibold text-blue-900">
+                    {plan.dashboardPreview}
                   </p>
                 </div>
 
-                <Link
-                  href={plan.href}
-                  className="mt-5 block rounded-xl bg-slate-900 py-2.5 text-center text-xs font-bold text-white transition hover:bg-blue-600"
-                >
-                  Explore Solution →
-                </Link>
+                <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-3.5">
+                  <Link
+                    href={plan.href}
+                    className="block rounded-xl bg-gradient-to-r from-[#04091A] to-blue-700 py-2.5 text-center text-xs font-bold text-white transition hover:brightness-110"
+                  >
+                    Explore Solution →
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
