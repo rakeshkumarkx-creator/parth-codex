@@ -83,6 +83,16 @@ export default async function PortfolioDetailPage({
               )}
 
               <div className="mt-8 flex flex-wrap gap-3.5">
+                {project.pdfUrl && (
+                  <a
+                    href={assetPath(project.pdfUrl)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
+                  >
+                    View Presentation PDF ↗
+                  </a>
+                )}
                 {project.projectUrl && (
                   <a
                     href={project.projectUrl}

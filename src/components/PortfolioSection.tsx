@@ -54,16 +54,15 @@ export default function PortfolioSection({
         {showHeader && (
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-700">
-              Verified Work Archive
+              Investor Decks &amp; Business Plan Presentations
             </span>
             <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               OUR REAL PROJECTS –{" "}
               <span className="text-blue-600">120+ PROJECTS DELIVERED</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              A showcase of real platforms, websites, applications, dashboards,
-              presentations, branding and digital solutions developed by PARTH
-              CODEX.
+              Verified screenshots, approved investor decks, business plans, and
+              platform deliverables built by PARTH CODEX.
             </p>
           </div>
         )}
@@ -78,7 +77,7 @@ export default function PortfolioSection({
                 setSearchQuery(e.target.value);
                 setVisibleCount(6);
               }}
-              placeholder="Search projects by name, category, or tech..."
+              placeholder="Search projects, investor decks, or categories..."
               aria-label="Search real projects"
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-blue-600"
             />
@@ -165,8 +164,17 @@ export default function PortfolioSection({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 px-6 py-4">
-                  {item.projectUrl ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-6 py-4">
+                  {item.pdfUrl ? (
+                    <a
+                      href={assetPath(item.pdfUrl)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
+                    >
+                      View PDF ↗
+                    </a>
+                  ) : item.projectUrl ? (
                     <a
                       href={item.projectUrl}
                       target="_blank"
@@ -202,10 +210,10 @@ export default function PortfolioSection({
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <p className="text-sm font-bold text-slate-800">
-              No published real screenshots match this filter yet.
+              Awaiting verified assets for this category.
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Only projects with verified screenshots in{" "}
+              Only projects with real screenshots or approved PDFs in{" "}
               <code>public/assets/portfolio/</code> are published here.
             </p>
           </div>
@@ -228,13 +236,13 @@ export default function PortfolioSection({
         {unpublishedCount > 0 && (
           <div className="mt-10 rounded-2xl border border-blue-200 bg-blue-50/70 px-5 py-4 text-center text-xs text-slate-700">
             <strong className="text-blue-800">
-              CMS Portfolio Registry:
+              Portfolio Asset Registry:
             </strong>{" "}
-            {published.length} project published with verified assets;{" "}
-            {unpublishedCount} additional brand entries in{" "}
-            <code>src/data/projects.ts</code> are staged as{" "}
-            <code>published: false</code> until their real screenshots are
-            uploaded to <code>public/assets/portfolio/</code>.
+            {published.length} project published with verified PDF &amp;
+            high-resolution visuals; {unpublishedCount} additional brand
+            presentations &amp; platforms in <code>src/data/projects.ts</code>{" "}
+            are marked <code>published: false</code> (awaiting source PDFs /
+            screenshots).
           </div>
         )}
       </div>

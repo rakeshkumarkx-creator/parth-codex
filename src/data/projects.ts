@@ -1,15 +1,12 @@
 export const REAL_PORTFOLIO_CATEGORIES = [
   "All Projects",
-  "MLM Platforms",
-  "Crypto & Web3",
-  "AI Solutions",
-  "Business Websites",
-  "E-Commerce",
-  "Mobile Applications",
-  "Branding & Graphic Design",
-  "Presentations & PPT",
-  "Digital Marketing",
-  "Other Projects",
+  "Investor Decks",
+  "Business Plans",
+  "MLM Software",
+  "Web Development",
+  "AI Automation",
+  "Branding & Creative",
+  "Web3 & Crypto",
 ] as const;
 
 export type RealPortfolioCategory = (typeof REAL_PORTFOLIO_CATEGORIES)[number];
@@ -20,6 +17,7 @@ export interface RealProject {
   category: Exclude<RealPortfolioCategory, "All Projects">;
   thumbnail: string;
   gallery: string[];
+  pdfUrl?: string;
   description: string;
   projectUrl: string;
   technologies: string[];
@@ -27,43 +25,82 @@ export interface RealProject {
 }
 
 /**
- * Central CMS-ready portfolio registry.
- * Rule: Only set `published: true` when real project screenshots/assets exist in `public/assets/portfolio/`.
+ * Central CMS-ready portfolio & PDF deck registry.
+ * Rule: Only set `published: true` when real screenshots/PDFs exist in `public/assets/portfolio/`.
  */
 export const realProjects: RealProject[] = [
   {
     slug: "aurex-capital",
-    name: "Aurex Capital",
-    category: "Branding & Graphic Design",
+    name: "AUREX CAPITAL — Investor & Event Presentation",
+    category: "Investor Decks",
     thumbnail: "/assets/portfolio/aurex/cover.jpg",
     gallery: [
       "/assets/portfolio/aurex/cover.jpg",
       "/assets/portfolio/aurex/side-left.jpg",
       "/assets/portfolio/aurex/side-right.jpg",
     ],
+    pdfUrl: "/assets/portfolio/pdfs/aurex-capital-presentation.pdf",
     description:
-      "Large-format international event stage branding and LED screen creative suite (15x12ft welcome backdrop and 4x12ft side panels) produced for Aurex Capital.",
+      "Official Aurex Capital Thailand 2026 LED screens and large-format stage presentation deck (15x12ft welcome screen and 4x12ft side panels).",
     projectUrl: "",
-    technologies: ["Stage LED Design", "Brand Identity", "Print & Large Format"],
+    technologies: ["Presentation PDF", "Stage LED Design", "Brand Identity"],
     published: true,
   },
   {
-    slug: "nexora-ai",
-    name: "Nexora AI",
-    category: "AI Solutions",
+    slug: "voltera-global",
+    name: "VOLTERA GLOBAL — Web3 Investor Deck",
+    category: "Investor Decks",
     thumbnail: "",
     gallery: [],
+    pdfUrl: "",
     description: "",
     projectUrl: "",
     technologies: [],
     published: false,
   },
   {
-    slug: "voltera-global",
-    name: "Voltera Global",
-    category: "Business Websites",
+    slug: "nexora-ai",
+    name: "NEXORA AI — AI Ecosystem Presentation",
+    category: "AI Automation",
     thumbnail: "",
     gallery: [],
+    pdfUrl: "",
+    description: "",
+    projectUrl: "",
+    technologies: [],
+    published: false,
+  },
+  {
+    slug: "safal-ayurveda",
+    name: "SAFAL AYURVEDA — Business Plan",
+    category: "Business Plans",
+    thumbnail: "",
+    gallery: [],
+    pdfUrl: "",
+    description: "",
+    projectUrl: "",
+    technologies: [],
+    published: false,
+  },
+  {
+    slug: "brighttej",
+    name: "BRIGHTTEJ — Corporate Business Presentation",
+    category: "Business Plans",
+    thumbnail: "",
+    gallery: [],
+    pdfUrl: "",
+    description: "",
+    projectUrl: "",
+    technologies: [],
+    published: false,
+  },
+  {
+    slug: "alpha-one-web3",
+    name: "ALPHA ONE WEB3 — Ecosystem Presentation",
+    category: "Web3 & Crypto",
+    thumbnail: "",
+    gallery: [],
+    pdfUrl: "",
     description: "",
     projectUrl: "",
     technologies: [],
@@ -71,8 +108,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "aureus-global-ventures",
-    name: "Aureus Global Ventures",
-    category: "Business Websites",
+    name: "AUREUS GLOBAL VENTURES",
+    category: "Web Development",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -82,8 +119,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "eyenex",
-    name: "Eyenex",
-    category: "Presentations & PPT",
+    name: "EYENEX",
+    category: "Business Plans",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -93,19 +130,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "rmg-future",
-    name: "RMG Future",
-    category: "MLM Platforms",
-    thumbnail: "",
-    gallery: [],
-    description: "",
-    projectUrl: "",
-    technologies: [],
-    published: false,
-  },
-  {
-    slug: "safal-ayurveda",
-    name: "Safal Ayurveda",
-    category: "E-Commerce",
+    name: "RMG FUTURE",
+    category: "MLM Software",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -115,19 +141,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "sadguru-diamonds-world",
-    name: "Sadguru Diamonds World",
-    category: "MLM Platforms",
-    thumbnail: "",
-    gallery: [],
-    description: "",
-    projectUrl: "",
-    technologies: [],
-    published: false,
-  },
-  {
-    slug: "alpha-one-web3",
-    name: "Alpha One Web3",
-    category: "Crypto & Web3",
+    name: "SADGURU DIAMONDS WORLD",
+    category: "MLM Software",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -137,8 +152,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "versus-global",
-    name: "Versus Global",
-    category: "Business Websites",
+    name: "VERSUS GLOBAL",
+    category: "Web Development",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -148,8 +163,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "zino-capital",
-    name: "Zino Capital",
-    category: "Crypto & Web3",
+    name: "ZINO CAPITAL",
+    category: "Web3 & Crypto",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -159,19 +174,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "sky-reach-capitals",
-    name: "Sky Reach Capitals",
-    category: "Branding & Graphic Design",
-    thumbnail: "",
-    gallery: [],
-    description: "",
-    projectUrl: "",
-    technologies: [],
-    published: false,
-  },
-  {
-    slug: "brighttej",
-    name: "Brighttej",
-    category: "Presentations & PPT",
+    name: "SKY REACH CAPITALS",
+    category: "Branding & Creative",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -181,8 +185,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "vana-vita",
-    name: "Vana Vita",
-    category: "E-Commerce",
+    name: "VANA VITA",
+    category: "Business Plans",
     thumbnail: "",
     gallery: [],
     description: "",
@@ -192,8 +196,8 @@ export const realProjects: RealProject[] = [
   },
   {
     slug: "extreme",
-    name: "Extreme",
-    category: "Digital Marketing",
+    name: "EXTREME",
+    category: "Branding & Creative",
     thumbnail: "",
     gallery: [],
     description: "",

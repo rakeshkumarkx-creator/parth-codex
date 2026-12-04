@@ -7,8 +7,8 @@ import {
   serviceCategories,
   whyParthCodex,
 } from "@/data/siteData";
-import { trustedBrands } from "@/data/brands";
 import DeviceMockup from "@/components/DeviceMockup";
+import LogoMarquee from "@/components/LogoMarquee";
 import MlmPlanDiagram from "@/components/MlmPlanDiagram";
 import PortfolioSection from "@/components/PortfolioSection";
 import Reveal from "@/components/Reveal";
@@ -141,7 +141,7 @@ export default function HomePage() {
         </div>
       </Reveal>
 
-      {/* 2. TRUSTED BY BUSINESSES WORLDWIDE (15 Brands) */}
+      {/* 2. TRUSTED BY BUSINESSES WORLDWIDE (ANIMATED LOGO MARQUEE) */}
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="text-center">
@@ -149,37 +149,12 @@ export default function HomePage() {
               Global Partnerships
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Trusted by{" "}
-              <span className="text-blue-600">Businesses Worldwide</span>
+              TRUSTED BY{" "}
+              <span className="text-blue-600">BUSINESSES WORLDWIDE</span>
             </h2>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-            {trustedBrands.map((brand) => (
-              <div
-                key={brand.id}
-                className="flex min-h-[74px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-3 text-center transition hover:border-blue-300 hover:bg-white hover:shadow-sm"
-              >
-                {brand.logo ? (
-                  <img
-                    src={assetPath(brand.logo)}
-                    alt={brand.name}
-                    loading="lazy"
-                    className="h-9 w-auto object-contain"
-                  />
-                ) : (
-                  <>
-                    <span className="text-xs font-extrabold tracking-wide text-slate-900 sm:text-sm">
-                      {brand.name}
-                    </span>
-                    <span className="mt-0.5 text-[10px] font-medium text-slate-500">
-                      {brand.sector}
-                    </span>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
+          <LogoMarquee />
         </div>
       </section>
 
