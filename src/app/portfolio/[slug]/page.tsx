@@ -136,9 +136,9 @@ export default async function PortfolioDetailPage({
       {project.gallery.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-extrabold text-slate-900">
-            Project Asset Gallery
+            Rendered Slide &amp; Asset Previews
           </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {project.gallery.map((imgSrc, i) => (
               <div
                 key={imgSrc}
@@ -146,12 +146,54 @@ export default async function PortfolioDetailPage({
               >
                 <img
                   src={assetPath(imgSrc)}
-                  alt={`${project.name} asset ${i + 1}`}
+                  alt={`${project.name} page ${i + 1}`}
                   loading="lazy"
-                  className="h-64 w-full object-cover"
+                  className="h-56 w-full object-cover"
                 />
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {project.pdfUrl && (
+        <section className="border-t border-slate-200 bg-slate-50 py-14">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-extrabold text-slate-900">
+                  Interactive PDF Document
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Browse the presentation directly or open/download the full PDF.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <a
+                  href={assetPath(project.pdfUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"
+                >
+                  Open Full PDF ↗
+                </a>
+                <a
+                  href={assetPath(project.pdfUrl)}
+                  download
+                  className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 transition hover:border-blue-600"
+                >
+                  Download PDF
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+              <iframe
+                src={assetPath(project.pdfUrl)}
+                title={`${project.name} PDF Viewer`}
+                className="h-[540px] w-full sm:h-[680px]"
+              />
+            </div>
           </div>
         </section>
       )}

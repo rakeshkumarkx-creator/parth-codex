@@ -16,8 +16,14 @@ import Reveal from "@/components/Reveal";
 export default function HomePage() {
   return (
     <div className="bg-white text-slate-900">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION WITH CORPORATE OFFICE BACKDROP */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#04091A] via-[#091638] to-[#0B1D4A] pt-8 pb-20 text-white sm:pt-14 sm:pb-28">
+        <img
+          src={assetPath("/assets/hero/corporate-office-bg.jpg")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity"
+        />
         <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-55" />
         <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
@@ -286,8 +292,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. REAL PROJECT PORTFOLIO */}
-      <PortfolioSection />
+      {/* 5. REAL PROJECT PORTFOLIO (Curated Preview on Home -> Full Grid on /portfolio & /presentations) */}
+      <PortfolioSection limit={3} />
 
       {/* 6. WHY CHOOSE PARTH CODEX */}
       <section className="border-t border-slate-200 bg-white py-16 sm:py-20">

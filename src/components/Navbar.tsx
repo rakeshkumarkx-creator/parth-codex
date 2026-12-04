@@ -11,6 +11,7 @@ const solutionLinks = [
   { label: "Mobile App Development", href: "/mobile-app-development" },
   { label: "Crypto & Web3", href: "/crypto-web3" },
   { label: "Gaming & Entertainment", href: "/gaming-betting" },
+  { label: "Investor Decks & PDFs", href: "/presentations" },
 ];
 
 export default function Navbar() {

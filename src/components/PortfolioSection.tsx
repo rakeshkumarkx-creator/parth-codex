@@ -11,13 +11,15 @@ import {
 
 export default function PortfolioSection({
   showHeader = true,
+  limit,
 }: {
   showHeader?: boolean;
+  limit?: number;
 }) {
   const [selectedCategory, setSelectedCategory] =
     useState<string>("All Projects");
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(limit ?? 6);
   const [lightboxSrc, setLightboxSrc] = useState<{
     src: string;
     title: string;
@@ -219,17 +221,34 @@ export default function PortfolioSection({
           </div>
         )}
 
-        {/* Load More */}
-        {hasMore && (
-          <div className="mt-10 text-center">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((c) => c + 6)}
-              className="cursor-pointer rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-bold text-slate-800 transition hover:border-blue-600 hover:text-blue-600"
+        {/* Load More / View All */}
+        {limit && filtered.length > limit ? (
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/portfolio"
+              className="rounded-full bg-blue-600 px-6 py-3 text-xs font-bold text-white shadow-md transition hover:bg-blue-700"
             >
-              Load More Projects
-            </button>
+              View All {filtered.length} Projects →
+            </Link>
+            <Link
+              href="/presentations"
+              className="rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-bold text-slate-800 transition hover:border-blue-600 hover:text-blue-600"
+            >
+              Open Dedicated PDF Decks Page →
+            </Link>
           </div>
+        ) : (
+          hasMore && (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 6)}
+                className="cursor-pointer rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-bold text-slate-800 transition hover:border-blue-600 hover:text-blue-600"
+              >
+                Load More Projects
+              </button>
+            </div>
+          )
         )}
 
         {/* Transparent CMS Status Notice */}
