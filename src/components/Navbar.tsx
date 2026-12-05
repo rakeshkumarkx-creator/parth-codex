@@ -6,6 +6,7 @@ import { assetPath, CONTACT } from "@/data/siteData";
 
 const solutionLinks = [
   { label: "MLM Software", href: "/mlm-software" },
+  { label: "MLM Plan Types", href: "/mlm-plans" },
   { label: "AI Solutions & Automation", href: "/ai-digital-agency" },
   { label: "Website & Software", href: "/web-development" },
   { label: "Mobile App Development", href: "/mobile-app-development" },
@@ -45,6 +46,8 @@ export default function Navbar() {
           <div className="relative">
             <button
               type="button"
+              aria-expanded={solutionsOpen}
+              aria-haspopup="true"
               onClick={() => setSolutionsOpen((o) => !o)}
               onBlur={() => setTimeout(() => setSolutionsOpen(false), 180)}
               className="flex cursor-pointer items-center gap-1 transition hover:text-cyan-400"
@@ -109,7 +112,9 @@ export default function Navbar() {
         {/* Mobile Hamburger */}
         <button
           type="button"
-          aria-label="Toggle Menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((o) => !o)}
           className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-700 text-slate-200 lg:hidden"
         >
@@ -147,7 +152,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-800 bg-[#04091A] px-4 py-4 lg:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-slate-800 bg-[#04091A] px-4 py-4 lg:hidden">
           <div className="grid gap-1 text-sm font-semibold text-slate-200">
             <Link
               href="/"
@@ -210,7 +215,7 @@ export default function Navbar() {
               </Link>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

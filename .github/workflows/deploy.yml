@@ -36,13 +36,28 @@ jobs:
       - name: Prepare static export (remove server-only API route for GitHub Pages)
         run: rm -rf src/app/api
 
-      - name: Build static site
+      - name: Build custom-domain site
         run: pnpm exec next build --webpack
+
+      - name: Save custom-domain export
+        run: |
+          mkdir -p pages-out
+          cp -a out/. pages-out/
+
+      - name: Build GitHub Pages project preview
+        env:
+          NEXT_PUBLIC_BASE_PATH: /parth-codex
+        run: pnpm exec next build --webpack
+
+      - name: Add GitHub Pages project preview
+        run: |
+          mkdir -p pages-out/parth-codex
+          cp -a out/. pages-out/parth-codex/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./pages-out
 
   deploy:
     environment:

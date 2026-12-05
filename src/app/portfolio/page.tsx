@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import PortfolioSection from "@/components/PortfolioSection";
+import { pageMetadata } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Real Projects Portfolio | PARTH CODEX – AI & Software Agency",
+export const metadata: Metadata = pageMetadata({
+  path: "/portfolio/",
+  title: "Software Development Portfolio | PARTH CODEX",
   description:
-    "Verified real project portfolio of PARTH CODEX across MLM Platforms, Crypto & Web3, AI Solutions, Business Websites, E-Commerce, and Branding.",
-};
+    "Explore selected software, MLM platform, website, mobile app and digital product work by PARTH CODEX.",
+});
 
 export default function PortfolioPage() {
   return (
@@ -18,7 +20,7 @@ export default function PortfolioPage() {
           </span>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             OUR REAL PROJECTS –{" "}
-            <span className="text-cyan-400">120+ DELIVERED</span>
+            <span className="text-cyan-400">SELECTED WORK</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-200 sm:text-base">
             A showcase of real platforms, websites, applications, dashboards,

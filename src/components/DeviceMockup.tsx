@@ -30,16 +30,16 @@ export default function DeviceMockup({
             <div className="flex h-full flex-col justify-between">
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-lg bg-blue-500/15 p-1.5">
-                  <p className="text-[8px] text-cyan-300">Active Nodes</p>
-                  <p className="text-xs font-extrabold">4,820</p>
+                  <p className="text-[8px] text-cyan-300">Members</p>
+                  <div className="mt-2 h-1.5 rounded bg-blue-300/50" />
                 </div>
                 <div className="rounded-lg bg-cyan-500/15 p-1.5">
-                  <p className="text-[8px] text-cyan-300">E-Wallet</p>
-                  <p className="text-xs font-extrabold">₹12.4L</p>
+                  <p className="text-[8px] text-cyan-300">Orders</p>
+                  <div className="mt-2 h-1.5 rounded bg-cyan-300/50" />
                 </div>
                 <div className="rounded-lg bg-purple-500/15 p-1.5">
-                  <p className="text-[8px] text-purple-300">Payouts</p>
-                  <p className="text-xs font-extrabold">99.9%</p>
+                  <p className="text-[8px] text-purple-300">Statements</p>
+                  <div className="mt-2 h-1.5 rounded bg-purple-300/50" />
                 </div>
               </div>
               {/* Genealogy Tree Visual */}
@@ -71,7 +71,7 @@ export default function DeviceMockup({
             <div className="flex h-full flex-col justify-between">
               <div className="flex items-center justify-between text-[9px]">
                 <span className="font-bold text-cyan-300">BTC / USDT</span>
-                <span className="font-bold text-emerald-400">+4.82%</span>
+                <span className="font-bold text-emerald-400">Market view</span>
               </div>
               <div className="flex items-end gap-1.5 pt-2">
                 {[35, 52, 48, 70, 62, 85, 78, 94].map((h, i) => (
@@ -84,7 +84,7 @@ export default function DeviceMockup({
               </div>
               <div className="flex justify-between text-[8px] text-slate-400">
                 <span>Spot Orderbook</span>
-                <span>Staking APY 18%</span>
+                <span>Activity history</span>
               </div>
             </div>
           )}
@@ -125,23 +125,23 @@ export default function DeviceMockup({
                   {kind === "ai-automation"
                     ? "AI WORKFLOW ENGINE"
                     : kind === "roi-dashboard"
-                    ? "ROI PAYOUT ENGINE"
+                    ? "PLAN WORKFLOW"
                     : "COMMERCE & SYSTEM"}
                 </span>
                 <span className="text-emerald-400">● Active</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-lg bg-white/10 p-2">
-                  <p className="text-[8px] text-slate-300">Throughput</p>
-                  <p className="text-xs font-extrabold text-cyan-300">99.4%</p>
+                  <p className="text-[8px] text-slate-300">Workflows</p>
+                  <div className="mt-2 h-1.5 rounded bg-cyan-300/70" />
                 </div>
                 <div className="rounded-lg bg-white/10 p-2">
-                  <p className="text-[8px] text-slate-300">Automation</p>
-                  <p className="text-xs font-extrabold text-blue-300">24/7</p>
+                  <p className="text-[8px] text-slate-300">Members</p>
+                  <div className="mt-2 h-1.5 rounded bg-blue-300/70" />
                 </div>
                 <div className="rounded-lg bg-white/10 p-2">
-                  <p className="text-[8px] text-slate-300">Scale</p>
-                  <p className="text-xs font-extrabold text-purple-300">10x</p>
+                  <p className="text-[8px] text-slate-300">Reports</p>
+                  <div className="mt-2 h-1.5 rounded bg-purple-300/70" />
                 </div>
               </div>
               <div className="flex items-center gap-2">

@@ -1,14 +1,23 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const assetPath = (path: string) => `${BASE_PATH}${path}`;
 
+const WHATSAPP_NUMBER = "919113798955";
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Hello PARTH CODEX, I would like to discuss a software project.";
+
+export const getWhatsAppHref = (message = DEFAULT_WHATSAPP_MESSAGE) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
 export const CONTACT = {
   company: "PARTH CODEX",
   category: "AI & Software Agency",
   tagline: "BUILD. AUTOMATE. SCALE YOUR BUSINESS WITH TECHNOLOGY.",
   phoneDisplay: "91137 98955",
   phoneHref: "tel:+919113798955",
-  whatsappHref:
-    "https://wa.me/919113798955?text=Hello%20PARTH%20CODEX%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+  whatsappHref: getWhatsAppHref(),
+  mlmWhatsappHref: getWhatsAppHref(
+    "Hello PARTH CODEX, I am looking for custom MLM software. I would like to discuss my Binary, Unilevel, Matrix or hybrid plan and book a free demo.",
+  ),
 };
 
 export interface ServiceCategory {
@@ -37,7 +46,7 @@ export const serviceCategories: ServiceCategory[] = [
       "Board Plan Software",
       "Generation Plan Software",
       "Hybrid MLM Software",
-      "ROI / Investment Plan Software",
+      "Plan Rules & Commission Workflows",
       "Product-Based MLM Software",
       "E-Wallet & Commission Management",
       "Repurchase & E-Commerce Integration",
@@ -260,11 +269,11 @@ export const mlmCompensationPlans: MlmPlanCard[] = [
   },
   {
     id: "roi",
-    name: "ROI Plan",
+    name: "Configured Payout Schedule",
     diagramType: "roi",
     description:
-      "Automated daily, weekly, or monthly yield scheduling with maturity rules, compounding, and payout queues.",
-    dashboardPreview: "Yield Schedule + Withdrawal Approval Queue",
+      "Software workflows for an approved payout schedule, eligibility conditions, maturity rules and withdrawal review. The platform does not promise or represent investment returns.",
+    dashboardPreview: "Payout Schedule + Withdrawal Review",
     href: "/mlm-software",
   },
   {
@@ -324,7 +333,7 @@ export const whyParthCodex = [
     desc: "Tailored platforms engineered around your exact business logic—never generic templates.",
   },
   {
-    title: "120+ Projects Delivered",
+    title: "Selected Projects",
     desc: "Across software systems, websites, branding suites, pitch decks, and digital campaigns.",
   },
   {

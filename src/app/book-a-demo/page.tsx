@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import BookDemoForm from "@/components/BookDemoForm";
 import { CONTACT, developmentProcess } from "@/data/siteData";
+import { pageMetadata } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Book a Free Demo | PARTH CODEX – AI & Software Agency",
+export const metadata: Metadata = pageMetadata({
+  path: "/book-a-demo/",
+  title: "Book an MLM Software Demo | PARTH CODEX India",
   description:
-    "Schedule a live software demo for MLM Software, AI Automation, Web Development, Mobile Apps, Crypto & Web3, or Gaming Platforms with PARTH CODEX.",
-};
+    "Discuss Binary, Unilevel, Matrix or custom MLM software requirements with PARTH CODEX. Share your plan and request a project scope discussion.",
+});
 
 export default function BookADemoPage() {
   return (

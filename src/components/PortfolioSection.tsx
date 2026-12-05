@@ -60,7 +60,7 @@ export default function PortfolioSection({
             </span>
             <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               OUR REAL PROJECTS –{" "}
-              <span className="text-blue-600">120+ PROJECTS DELIVERED</span>
+              <span className="text-blue-600">SELECTED PROJECTS</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Verified screenshots, approved investor decks, business plans, and

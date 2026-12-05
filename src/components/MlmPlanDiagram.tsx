@@ -78,7 +78,7 @@ export default function MlmPlanDiagram({
             const ys = [74, 58, 62, 38, 42, 18];
             return <circle key={x} cx={x} cy={ys[i]} r="3.5" fill="#38bdf8" stroke="#fff" strokeWidth="1" />;
           })}
-          <text x="24" y="22" fill="#67e8f9" fontSize="8" fontWeight="bold">DAILY YIELD %</text>
+          <text x="24" y="22" fill="#67e8f9" fontSize="8" fontWeight="bold">PAYOUT SCHEDULE</text>
         </svg>
       )}
 

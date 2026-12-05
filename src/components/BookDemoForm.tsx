@@ -38,12 +38,8 @@ export default function BookDemoForm({
     ...initialForm,
     service: defaultService || initialForm.service,
   });
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{
-    id: string;
-    message: string;
-  } | null>(null);
+  const [readyToSend, setReadyToSend] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -74,10 +70,10 @@ export default function BookDemoForm({
     return null;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setResult(null);
+    setReadyToSend(false);
 
     const validationError = validate();
     if (validationError) {
@@ -85,41 +81,7 @@ export default function BookDemoForm({
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: form.name,
-          company: form.company,
-          email: form.email,
-          mobile: form.whatsapp,
-          service: form.service,
-          budget: form.budget,
-          description: form.details,
-          websiteHp: form.websiteHp,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setError(
-          data.error ||
-            "No backend endpoint is active on static hosting—please send directly on WhatsApp below."
-        );
-      } else {
-        setResult({
-          id: data.id,
-          message: data.message,
-        });
-      }
-    } catch {
-      setError(
-        "Static hosting detected (no live /api/enquiry server). Use the WhatsApp button below to send your enquiry directly."
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    setReadyToSend(true);
   };
 
   const whatsappPrefilledUrl = `https://wa.me/919113798955?text=${encodeURIComponent(
@@ -151,9 +113,8 @@ export default function BookDemoForm({
           Book a Free Demo / Request a Quote
         </h2>
         <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-          Fill in your project details below. On full-stack deployments,
-          enquiries are logged via `/api/enquiry`; on static hosting, use the
-          direct WhatsApp dispatch button.
+          Add your project details, then open WhatsApp to review and send them
+          directly to our team.
         </p>
       </div>
 
@@ -174,20 +135,20 @@ export default function BookDemoForm({
         </div>
       )}
 
-      {result && (
+      {readyToSend && (
         <div
           role="status"
           className="mb-5 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-xs text-slate-800"
         >
-          <p className="font-bold text-blue-700">Reference ID: {result.id}</p>
-          <p className="mt-1 leading-relaxed">{result.message}</p>
+          <p className="font-bold text-blue-700">Your enquiry is ready.</p>
+          <p className="mt-1 leading-relaxed">WhatsApp will open with your details for you to review and send.</p>
           <a
             href={whatsappPrefilledUrl}
             target="_blank"
             rel="noreferrer"
             className="mt-3 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
           >
-            Send Details on WhatsApp Now →
+            Review and send on WhatsApp →
           </a>
         </div>
       )}
@@ -334,10 +295,9 @@ export default function BookDemoForm({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          disabled={submitting}
           className="flex-1 cursor-pointer rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:brightness-110 disabled:opacity-60"
         >
-          {submitting ? "Submitting..." : "Book a Free Demo →"}
+          Prepare Demo Enquiry →
         </button>
         <a
           href={whatsappPrefilledUrl}
