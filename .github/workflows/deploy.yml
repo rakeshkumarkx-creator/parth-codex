@@ -37,8 +37,6 @@ jobs:
         run: rm -rf src/app/api
 
       - name: Build static site
-        env:
-          NEXT_PUBLIC_BASE_PATH: /parth-codex
         run: pnpm exec next build --webpack
 
       - name: Upload artifact
